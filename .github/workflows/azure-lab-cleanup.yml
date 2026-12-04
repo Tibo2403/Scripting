@@ -26,6 +26,9 @@ concurrency:
 jobs:
   cleanup:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Azure
     timeout-minutes: 20
     environment: azure-lab-cleanup
 

@@ -1,30 +1,30 @@
-name: Bicep Validation
+name: Azure Bicep Validation
 
 on:
   push:
     branches:
       - main
     paths:
-      - "**/*.bicep"
-      - "**/*.bicepparam"
-      - "bicepconfig.json"
-      - "scripts/**"
-      - "**/*.ps1"
-      - "**/*.psm1"
-      - "tests/**"
-      - "Taskfile.yml"
-      - ".github/workflows/bicep-validate.yml"
+      - "Azure/**/*.bicep"
+      - "Azure/**/*.bicepparam"
+      - "Azure/bicepconfig.json"
+      - "Azure/scripts/**"
+      - "Azure/**/*.ps1"
+      - "Azure/**/*.psm1"
+      - "Azure/tests/**"
+      - "Azure/Taskfile.yml"
+      - ".github/workflows/azure-bicep-validate.yml"
   pull_request:
     paths:
-      - "**/*.bicep"
-      - "**/*.bicepparam"
-      - "bicepconfig.json"
-      - "scripts/**"
-      - "**/*.ps1"
-      - "**/*.psm1"
-      - "tests/**"
-      - "Taskfile.yml"
-      - ".github/workflows/bicep-validate.yml"
+      - "Azure/**/*.bicep"
+      - "Azure/**/*.bicepparam"
+      - "Azure/bicepconfig.json"
+      - "Azure/scripts/**"
+      - "Azure/**/*.ps1"
+      - "Azure/**/*.psm1"
+      - "Azure/tests/**"
+      - "Azure/Taskfile.yml"
+      - ".github/workflows/azure-bicep-validate.yml"
 
 permissions:
   contents: read
@@ -36,6 +36,9 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Azure
     timeout-minutes: 20
 
     steps:
