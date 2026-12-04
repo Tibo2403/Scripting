@@ -97,3 +97,17 @@ limitations = [
   "Les contrats sont testes avec Foundry en CI mais ne sont pas audites.",
   "Le prototype ne constitue ni un produit financier, ni une certification reglementaire.",
 ]
+
+[[projects]]
+path = "Azure"
+name = "Azure AZ-305 reference architecture"
+status = "usable"
+summary = "Modeles Bicep, scripts PowerShell et runbooks AZ-305, valides en CI (build Bicep, PSScriptAnalyzer, Pester)."
+documentation = "Azure/README.md"
+validation = [
+  "pwsh ./Azure/scripts/validate-az305.ps1",
+  "pwsh ./Azure/scripts/run-tests.ps1",
+]
+limitations = [
+  "Les workflows What-If et Lab Cleanup exigent les secrets OIDC AZURE_* et un abonnement Azure, non configures pour l'instant.",
+]

@@ -1,29 +1,38 @@
 Describe "AZ-305 repository production readiness" {
+  BeforeAll {
+    # Workflows live in the root .github folder of the Scripting repository.
+    $workflowDir = Join-Path $PSScriptRoot "../../.github/workflows"
+    $bicepWorkflow = Join-Path $workflowDir "azure-bicep-validate.yml"
+    $whatIfWorkflow = Join-Path $workflowDir "azure-whatif.yml"
+    $codeqlWorkflow = Join-Path $workflowDir "codeql.yml"
+    $cleanupWorkflow = Join-Path $workflowDir "azure-lab-cleanup.yml"
+  }
+
   It "has GitHub validation and what-if workflows" {
-    if (-not (Test-Path ".github/workflows/bicep-validate.yml")) { throw "Missing bicep validation workflow." }
-    if (-not (Test-Path ".github/workflows/azure-whatif.yml")) { throw "Missing Azure what-if workflow." }
-    if (-not (Test-Path ".github/workflows/codeql.yml")) { throw "Missing CodeQL workflow." }
-    if (-not (Test-Path ".github/workflows/lab-cleanup.yml")) { throw "Missing lab cleanup workflow." }
+    if (-not (Test-Path $bicepWorkflow)) { throw "Missing bicep validation workflow." }
+    if (-not (Test-Path $whatIfWorkflow)) { throw "Missing Azure what-if workflow." }
+    if (-not (Test-Path $codeqlWorkflow)) { throw "Missing CodeQL workflow." }
+    if (-not (Test-Path $cleanupWorkflow)) { throw "Missing lab cleanup workflow." }
   }
 
   It "keeps GitHub workflows cost guarded" {
     @(
-      ".github/workflows/bicep-validate.yml",
-      ".github/workflows/codeql.yml",
-      ".github/workflows/azure-whatif.yml",
-      ".github/workflows/lab-cleanup.yml"
+      $bicepWorkflow,
+      $codeqlWorkflow,
+      $whatIfWorkflow,
+      $cleanupWorkflow
     ) | ForEach-Object {
       $content = Get-Content -LiteralPath $_ -Raw
       if ($content -notmatch "timeout-minutes:") { throw "Missing timeout-minutes in workflow: $_" }
       if ($content -notmatch "concurrency:") { throw "Missing concurrency guard in workflow: $_" }
     }
 
-    $bicepValidation = Get-Content -LiteralPath ".github/workflows/bicep-validate.yml" -Raw
+    $bicepValidation = Get-Content -LiteralPath $bicepWorkflow -Raw
     if ($bicepValidation -notmatch "paths:") {
       throw "Bicep validation should use paths filters to avoid running on documentation-only changes."
     }
 
-    $azureWhatIf = Get-Content -LiteralPath ".github/workflows/azure-whatif.yml" -Raw
+    $azureWhatIf = Get-Content -LiteralPath $whatIfWorkflow -Raw
     if ($azureWhatIf -notmatch "createResourceGroup:") {
       throw "Azure What-If should require an explicit createResourceGroup input."
     }
