@@ -1,0 +1,69 @@
+name: Bicep Validation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.bicep"
+      - "**/*.bicepparam"
+      - "bicepconfig.json"
+      - "scripts/**"
+      - "**/*.ps1"
+      - "**/*.psm1"
+      - "tests/**"
+      - "Taskfile.yml"
+      - ".github/workflows/bicep-validate.yml"
+  pull_request:
+    paths:
+      - "**/*.bicep"
+      - "**/*.bicepparam"
+      - "bicepconfig.json"
+      - "scripts/**"
+      - "**/*.ps1"
+      - "**/*.psm1"
+      - "tests/**"
+      - "Taskfile.yml"
+      - ".github/workflows/bicep-validate.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bicep-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Ensure Bicep is available
+        run: |
+          az bicep install
+
+      - name: Install Pester
+        shell: pwsh
+        run: |
+          Install-Module Pester -Scope CurrentUser -Force -SkipPublisherCheck
+
+      - name: Lint PowerShell (PSScriptAnalyzer)
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+          Invoke-ScriptAnalyzer -Path . -Recurse -Severity Warning | Format-Table -AutoSize
+          $errors = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error
+          if ($errors) { $errors | Format-List; exit 1 }
+
+      - name: Validate Bicep, parameter files, and scripts
+        shell: pwsh
+        run: |
+          ./scripts/validate-az305.ps1
+
+      - name: Run repository tests
+        shell: pwsh
+        run: |
+          ./scripts/run-tests.ps1
