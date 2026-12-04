@@ -16,12 +16,12 @@ incomplete and real secrets, critical systems and real financial value must not 
 |---|---|---|
 | `scripts/` | **Usable** | PowerShell, Bash and Python checks run in CI |
 | [`tools/`](tools/README.md) | **Experimental** | Inkling analysis and local refactoring; syntax checks only, no provider integration tests |
-| `litellm_scaleway_dispatching/` | **Usable** | Provider calls are mocked; retry and fallback are unit tested |
-| `deploy/` | **Experimental** | Static validation exists; no end-to-end Akash deployment test |
-| `openclaw-akash-dual-agents/` | **Experimental** | Shell syntax only; external integrations are not tested end to end |
-| `openclaw-inkling-akash/` | **Experimental** | Shell syntax only; provider and deployment are not tested end to end |
-| `pra/` | **Experimental** | Recovery connectors are placeholders and require a real exercise |
-| `tokenized_llm_finance/` | **Experimental** | Contracts are unaudited and Foundry is not yet run in CI |
+| [`litellm_scaleway_dispatching/`](litellm_scaleway_dispatching/README.md) | **Usable** | Provider calls are mocked; retry and fallback are unit tested |
+| [`deploy/`](deploy/akash-openclaw-doc-agent/README.md) | **Experimental** | Static validation exists; no end-to-end Akash deployment test |
+| [`openclaw-akash-dual-agents/`](openclaw-akash-dual-agents/README.md) | **Experimental** | Shell syntax only; external integrations are not tested end to end |
+| [`openclaw-inkling-akash/`](openclaw-inkling-akash/README.md) | **Experimental** | Shell syntax only; provider and deployment are not tested end to end |
+| [`pra/`](pra/PRA_V2_Operationnel.md) | **Experimental** | Recovery connectors are placeholders and require a real exercise |
+| [`tokenized_llm_finance/`](tokenized_llm_finance/README.md) | **Experimental** | Contracts are unaudited and Foundry is not yet run in CI |
 
 The machine-readable source of truth is [`project-maturity.toml`](project-maturity.toml). Promotion
 criteria and the meaning of each level are defined in
@@ -185,6 +185,8 @@ Do not commit real targets, credentials, API keys, tenant identifiers, customer 
 
 ## Documentation
 
+- [`examples/`](examples/README.md): synthetic examples kept separate from runnable scripts
+- [`pra/PRA_V2_Operationnel.md`](pra/PRA_V2_Operationnel.md): operational recovery runbook; see the [PRA governance template](PRA_PME.md) for roles and policy
 - [`docs/portfolio.md`](docs/portfolio.md): recruiter and client-facing project overview
 - [`docs/client-preinstallation-audit.md`](docs/client-preinstallation-audit.md): customer deployment and RGPD readiness checklist
 - [`docs/demo-media.md`](docs/demo-media.md): screenshots and GIFs to capture

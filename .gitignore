@@ -26,11 +26,16 @@ venv/
 .env.*
 !.env.example
 
-# Ignore data files
+# Keep local data and exports out of Git by default
 *.csv
 *.json
 
-# Keep sanitized examples tracked.
-!examples/*.csv
-!examples/*.json
+# Explicitly version only the sanitized data and runtime defaults below.
+!/examples/users.import.csv
+!/examples/sample_logs.json
+!/deploy/akash-openclaw-doc-agent/config/openclaw.json
+!/openclaw-akash-dual-agents/openclaw/openclaw.json
+!/pra/backup-config.json
+
+# Locally generated reports
 AI_REPORT.md
