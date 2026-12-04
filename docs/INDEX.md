@@ -137,6 +137,14 @@
 
 | Script | Langage | Description |
 | --- | --- | --- |
+| [`Install-CodexLocalLiteLLMAssets.ps1`](../scripts/python/Install-CodexLocalLiteLLMAssets.ps1) | PowerShell |  |
+| [`Invoke-QwenLocal.ps1`](../scripts/python/Invoke-QwenLocal.ps1) | PowerShell |  |
+| [`Manage-CodexCostRouting.ps1`](../scripts/python/Manage-CodexCostRouting.ps1) | PowerShell |  |
+| [`Measure-QwenLocalSpeed.ps1`](../scripts/python/Measure-QwenLocalSpeed.ps1) | PowerShell |  |
+| [`Start-CodexKeySessionWeb.ps1`](../scripts/python/Start-CodexKeySessionWeb.ps1) | PowerShell |  |
+| [`Start-CodexQwenOllama.ps1`](../scripts/python/Start-CodexQwenOllama.ps1) | PowerShell |  |
+| [`Switch-CodexLiteLLM.ps1`](../scripts/python/Switch-CodexLiteLLM.ps1) | PowerShell |  |
+| [`Test-CodexLiteLLMDispatch.ps1`](../scripts/python/Test-CodexLiteLLMDispatch.ps1) | PowerShell |  |
 | [`check_project_maturity.py`](../scripts/python/check_project_maturity.py) | Python | Validate the repository project-maturity catalog. |
 | [`codex-cost-routing.cmd`](../scripts/python/codex-cost-routing.cmd) | Batch |  |
 | [`codex_cost_profiles.py`](../scripts/python/codex_cost_profiles.py) | Python | Managed Codex profile fragments for the optional cost router. |
@@ -144,28 +152,20 @@
 | [`codex_key_session_web.py`](../scripts/python/codex_key_session_web.py) | Python | Local-only web form for starting a LiteLLM Codex session with in-memory keys. |
 | [`generate_index.py`](../scripts/python/generate_index.py) | Python | Generate docs/INDEX.md: a categorized catalog of every script in the repository. |
 | [`healthcheck-litellm-routes.ps1`](../scripts/python/healthcheck-litellm-routes.ps1) | PowerShell |  |
-| [`Install-CodexLocalLiteLLMAssets.ps1`](../scripts/python/Install-CodexLocalLiteLLMAssets.ps1) | PowerShell |  |
-| [`Invoke-QwenLocal.ps1`](../scripts/python/Invoke-QwenLocal.ps1) | PowerShell |  |
 | [`llm_bias_multi_agent.py`](../scripts/python/llm_bias_multi_agent.py) | Python | Generic multi-agent prompt-return manager for LLM outputs. |
 | [`llm_decision_ledger.py`](../scripts/python/llm_decision_ledger.py) | Python | Provider-neutral decision ledger for LLM engineering workflows. |
-| [`Manage-CodexCostRouting.ps1`](../scripts/python/Manage-CodexCostRouting.ps1) | PowerShell |  |
 | [`mcp_server.py`](../scripts/python/mcp_server.py) | Python | Read-only MCP server exposing the scripts stored in this repository. |
 | [`measure-litellm-dispatch.ps1`](../scripts/python/measure-litellm-dispatch.ps1) | PowerShell |  |
-| [`Measure-QwenLocalSpeed.ps1`](../scripts/python/Measure-QwenLocalSpeed.ps1) | PowerShell |  |
 | [`measure-risk-adjusted-dispatch.ps1`](../scripts/python/measure-risk-adjusted-dispatch.ps1) | PowerShell |  |
 | [`measure-risk-adjusted-streaming.ps1`](../scripts/python/measure-risk-adjusted-streaming.ps1) | PowerShell |  |
 | [`pentest_open_data.py`](../scripts/python/pentest_open_data.py) | Python | Enrich CVE identifiers with public defensive vulnerability data. |
 | [`risk_adjusted_router.py`](../scripts/python/risk_adjusted_router.py) | Python |  |
-| [`Start-CodexKeySessionWeb.ps1`](../scripts/python/Start-CodexKeySessionWeb.ps1) | PowerShell |  |
-| [`Start-CodexQwenOllama.ps1`](../scripts/python/Start-CodexQwenOllama.ps1) | PowerShell |  |
 | [`start-litellm-proxy.ps1`](../scripts/python/start-litellm-proxy.ps1) | PowerShell |  |
 | [`start-risk-adjusted-router.ps1`](../scripts/python/start-risk-adjusted-router.ps1) | PowerShell |  |
 | [`start_litellm_proxy.py`](../scripts/python/start_litellm_proxy.py) | Python |  |
 | [`status-litellm-proxy.ps1`](../scripts/python/status-litellm-proxy.ps1) | PowerShell |  |
 | [`stop-litellm-proxy.ps1`](../scripts/python/stop-litellm-proxy.ps1) | PowerShell |  |
 | [`stop-risk-adjusted-router.ps1`](../scripts/python/stop-risk-adjusted-router.ps1) | PowerShell |  |
-| [`Switch-CodexLiteLLM.ps1`](../scripts/python/Switch-CodexLiteLLM.ps1) | PowerShell |  |
-| [`Test-CodexLiteLLMDispatch.ps1`](../scripts/python/Test-CodexLiteLLMDispatch.ps1) | PowerShell |  |
 
 ## python / openclaw_crewai_admin
 
@@ -187,9 +187,9 @@
 | [`BankRegistry.sol`](../tokenized_llm_finance/contracts/BankRegistry.sol) | Solidity |  |
 | [`EuroSettlementToken.sol`](../tokenized_llm_finance/contracts/EuroSettlementToken.sol) | Solidity |  |
 | [`InterbankSettlement.sol`](../tokenized_llm_finance/contracts/InterbankSettlement.sol) | Solidity |  |
-| [`SignedWadMath.sol`](../tokenized_llm_finance/contracts/libraries/SignedWadMath.sol) | Solidity |  |
 | [`PIDBudgetController.sol`](../tokenized_llm_finance/contracts/PIDBudgetController.sol) | Solidity |  |
 | [`ReversibleRandomTimelock.sol`](../tokenized_llm_finance/contracts/ReversibleRandomTimelock.sol) | Solidity |  |
+| [`SignedWadMath.sol`](../tokenized_llm_finance/contracts/libraries/SignedWadMath.sol) | Solidity |  |
 
 ## tokenized_llm_finance / python
 
