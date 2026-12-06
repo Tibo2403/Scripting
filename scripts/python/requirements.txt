@@ -1,2 +1,42 @@
-mcp[cli]>=2.3.0,<3
-PyYAML>=6.0.4
+# Regenerate from this directory with:
+# uv pip compile requirements.in --universal --python-version 3.11 --no-strip-extras --no-annotate -o requirements.txt
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+attrs==26.1.0
+cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+click==8.5.1 ; sys_platform != 'emscripten'
+colorama==0.4.6 ; sys_platform == 'win32'
+cryptography==50.0.2
+h11==0.16.0 ; sys_platform != 'emscripten'
+httpcore2==2.17.0 ; sys_platform != 'emscripten'
+httpx2==2.17.0
+httpx2-jsfetch==1.0 ; python_full_version >= '3.12' and sys_platform == 'emscripten'
+idna==3.20
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+markdown-it-py==4.3.0
+mcp[cli]==2.3.0
+mcp-types==2.3.0
+mdurl==0.1.2
+opentelemetry-api==1.45.3
+pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+pydantic==2.14.4
+pydantic-core==2.50.5
+pygments==2.21.0
+pyjwt[crypto]==2.15.1
+python-dotenv==1.2.4
+python-multipart==0.0.34
+pywin32==312 ; sys_platform == 'win32'
+pyyaml==6.0.4
+referencing==0.37.0
+rich==15.0.0
+rpds-py==2026.9.1
+shellingham==1.5.4
+sse-starlette==3.7.1
+starlette==1.10.0
+truststore==0.10.5 ; sys_platform != 'emscripten'
+typer==0.29.3
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+uvicorn==0.55.0 ; sys_platform != 'emscripten'
