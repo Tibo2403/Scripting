@@ -83,3 +83,64 @@ one minimal dispatch request.
 `llm_bias_multi_agent.py` is a provider-agnostic multi-agent manager for
 reviewing and revising LLM answers without calling an LLM provider. See
 [`README_LLM_Bias_Multi_Agent.md`](README_LLM_Bias_Multi_Agent.md).
+
+## Audit du registre SQLite des décisions LLM
+
+Depuis la racine du dépôt, remplacer le chemin par celui d’une base existante.
+Python 3.11+ avec SQLite 3.37+ suffit sous Windows, Linux ou macOS. Aucun paquet
+à installer ni privilège administrateur requis.
+
+```powershell
+python scripts/python/audit_sqlite.py chemin/registre.sqlite3 decisions --match task_type reason
+python scripts/python/audit_sqlite.py chemin/registre.sqlite3 outcomes --match notes
+```
+
+Le script accepte toute table SQLite ordinaire. Il parcourt une table par
+invocation en lecture seule et écrit le rapport JSON sur stdout. Il renvoie 0
+si l’analyse réussit et 1 en cas d’erreur d’accès ou de lecture. Les anomalies
+sont des mesures que la CI peut comparer à ses seuils. Les index temporaires
+de signatures SHA-256 sont créés dans le répertoire temporaire puis supprimés.
+Prévoir de l’espace disque proportionnel au nombre de lignes et de valeurs
+distinctes. La mémoire de traitement dépend surtout de la plus grande ligne
+et du cache SQLite.
+
+**Interpréter le rapport.** Le DDL et les index décrivent la base fournie.
+`outside_affinity` compte les valeurs hors de la famille de types attendue,
+hors NULL. Les dates ISO et les nombres en texte sont des pistes à vérifier
+avant conversion, surtout pour les identifiants à zéros initiaux.
+`exact_float32_real` compte les réels qui supportent un aller-retour en simple
+précision à l’identique. Cela ne garantit rien pour les prochains lots.
+`null_rate` est une fraction entre 0 et 1. Les textes blancs sont comptés
+séparément. Les longueurs sont exprimées en caractères Unicode et incluent
+les textes vides. Les indices de mauvais encodage demandent une revue.
+
+La cardinalité compte les valeurs distinctes hors NULL en distinguant leur
+type de stockage. Les doublons exacts portent sur la ligne entière.
+`--match` rapproche les lignes dont les champs choisis coïncident après
+normalisation Unicode NFKC, de la casse et des espaces. Sans cette option,
+toutes les colonnes participent. Le compteur mesure les lignes excédentaires,
+après exclusion des répétitions exactes et des clés entièrement vides.
+Il détecte des variantes typographiques, pas des paraphrases.
+
+`logical_database_bytes` couvre toutes les pages logiques de la base,
+index et pages libres compris. Ne pas additionner cette mesure entre tables.
+`estimated_decoded_row_bytes_sum` estime l’encombrement cumulé des tuples
+Python et de leurs cellules décodées avec `sys.getsizeof`. Elle compte chaque
+occurrence et exclut le conteneur d’une éventuelle collection. Le pic de RAM du
+processus et la taille d’un DataFrame nécessitent une mesure distincte.
+
+**Contrôles de mise en production pour le registre.** Exiger un résultat vide
+pour `PRAGMA foreign_key_check`, un identifiant non blanc et unique par table,
+des coûts et latences finis et positifs ou nuls, un succès dans {0, 1}, et un
+score qualité NULL ou compris entre 0 et 1. Vérifier que les horodatages sont
+interprétables avec un fuseau et que `alternative_models` se décode en liste
+de chaînes. Pour un corpus IA, vérifier la classification et les droits,
+l’absence de texte vide après nettoyage, le budget réel en tokens par segment
+et l’unicité de (requête, version du contenu, position du segment).
+Un approbateur absent peut être légitime selon le mode et le risque.
+
+Test reproductible depuis la racine :
+
+```powershell
+python -m unittest discover -s scripts/python/tests -p test_audit_sqlite.py -v
+```

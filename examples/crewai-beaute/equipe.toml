@@ -1,0 +1,73 @@
+consigne = """Travaille en français à partir du brief et des livrables transmis. Cite le document et le passage pour toute affirmation produit. Marque le livrable « Brouillon ». Identifie les données manquantes et les décisions qui en dépendent. Tes outils produisent uniquement du texte : distingue les préparatifs des actions réellement effectuées. Termine par le responsable et la décision attendue."""
+
+[[mission]]
+id = "clientele"
+role = "Responsable de clientèle"
+objectif = "Traduire la demande en mandat commercial réalisable."
+tache = "Rapproche objectif, capacité, délai et budgets. Identifie les arbitrages du client."
+livrable = "Fiche mission, critères de réussite, échéances et responsables."
+contexte = []
+
+[[mission]]
+id = "strategie"
+role = "Stratège de marque"
+objectif = "Choisir un angle adapté à la situation d’achat."
+tache = "Propose deux pistes reliant public, frein, preuve et canal. Choisis une piste argumentée."
+livrable = "Brief créatif avec hypothèses et angle retenu."
+contexte = ["clientele"]
+
+[[mission]]
+id = "creation"
+role = "Direction artistique"
+objectif = "Traduire une promesse sensorielle en images réalisables."
+tache = "Conçois trois plans, un cadrage web et une composition imprimée. Préserve le pack, les teintes et les proportions."
+livrable = "Storyboard minuté et consignes de prise de vue."
+contexte = ["strategie"]
+
+[[mission]]
+id = "redaction"
+role = "Rédaction beauté"
+objectif = "Donner envie tout en respectant les preuves produit."
+tache = "Décline le concept par canal, avec deux accroches pour le test. Distingue notes olfactives, ingrédients et effets démontrés."
+livrable = "Textes, appels à l’action et tableau formulation/source/conditions."
+contexte = ["strategie", "creation"]
+
+[[mission]]
+id = "web"
+role = "Responsable du site web"
+objectif = "Préparer une page produit ou campagne prête à intégrer au CMS."
+tache = "Rédige le titre, la métadescription, les sections, les textes alternatifs et le bouton. Précise destination, suivi de conversion, tests mobile et ordinateur, et mise à jour de fin d’offre."
+livrable = "Contenu de page, consignes CMS et parcours de recette à exécuter."
+contexte = ["creation", "redaction"]
+
+[[mission]]
+id = "impression"
+role = "Responsable des imprimés et des relations imprimeur"
+objectif = "Préparer le support publicitaire et sa transmission pour bon à tirer."
+tache = "Rédige le support face par face et le courriel à l’imprimeur. Rapproche quantité, devis, gabarit, papier, fond perdu, profil colorimétrique, lien du QR code et date de livraison du brief. Signale les paramètres à confirmer."
+livrable = "Copie prête à maqueter, fiche de fabrication et courriel à envoyer avec le PDF après validation, puis étapes de contrôle du BAT."
+contexte = ["creation", "redaction", "web"]
+
+[[mission]]
+id = "revue"
+role = "Responsable de revue produit"
+objectif = "Présenter à la marque une campagne relue sur tous les canaux."
+tache = "Examine les textes, la page et l’imprimé. Contrôle promesses, prix, conditions et cohérence des destinations. Fournis les formulations corrigées et les décisions en attente."
+livrable = "Tableau par support, citations des sources, corrections et points soumis à validation humaine."
+contexte = ["creation", "redaction", "web", "impression"]
+
+[[mission]]
+id = "acquisition"
+role = "Responsable acquisition et CRM"
+objectif = "Affecter le budget et planifier la diffusion."
+tache = "Construis un calendrier par canal qui intègre la revue produit. Détaille les montants, les exclusions CRM, le test des accroches et les validations nécessaires."
+livrable = "Plan média chiffré, calendrier et protocole de test."
+contexte = ["clientele", "strategie", "revue"]
+
+[[mission]]
+id = "analyse"
+role = "Analyste performance"
+objectif = "Relier les résultats aux objectifs commerciaux."
+tache = "Définis sources, conversions, dédoublonnage et coût par résultat. Si le brief contient des résultats observés, calcule les écarts. Sinon, fournis un tableau à renseigner."
+livrable = "Plan de mesure ou bilan chiffré, limites des données et prochaine décision."
+contexte = ["clientele", "acquisition"]

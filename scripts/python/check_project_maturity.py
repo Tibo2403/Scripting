@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 ALLOWED_STATUSES = {"experimental", "usable"}
-IGNORED_ROOTS = {".git", ".github", ".pytest_cache", ".ruff_cache", "docs", "examples"}
+IGNORED_ROOTS = {"docs", "examples", "outputs"}
 REQUIRED_TEXT_FIELDS = ("path", "name", "status", "summary", "documentation")
 
 

@@ -29,6 +29,7 @@ La [matrice de compatibilité](docs/compatibility-matrix.md) précise les systè
 | Administrer Windows ou Microsoft 365 | [Catalogue PowerShell](scripts/powershell/README.md) |
 | Auditer un espace de travail Codex | [Guide du Workspace Doctor](docs/codex-workspace-doctor.md) |
 | Administrer un hôte Linux | [Catalogue Linux](scripts/linux/README.md) |
+| Cadrer un pentest, restituer les constats et vérifier les corrections | [Dossier de mission à copier](docs/pentest/README.md) |
 | Installer une pile d’IA locale | [Guide Ollama et Open WebUI](docs/self-hosted-llm.md) |
 | Explorer les scripts depuis un client MCP | [Outils Python](scripts/python/README.md) |
 | Choisir un modèle selon le coût ou la disponibilité | [Modes de routage](docs/codex-routing-modes.md) · [Intégration Scaleway](litellm_scaleway_dispatching/README.md) |
@@ -41,6 +42,7 @@ La [matrice de compatibilité](docs/compatibility-matrix.md) précise les systè
 | Projet | Périmètre |
 |---|---|
 | [Reprise d’activité](pra/PRA_PME.md) | Plan pour PME et [procédure opérationnelle](pra/PRA_V2_Operationnel.md). Les connecteurs de l’orchestrateur restent à éprouver en exercice. |
+| [Rafale](ethereum_rafale/README.md) | Prototype ERC-20 de paiements groupés. Les tests mesurent le gaz sur une chaîne Ethereum locale. |
 | [Finance tokenisée](tokenized_llm_finance/README.md) | Prototype Python et Solidity indépendant des scripts d’administration. Les contrats sont non audités. Respecter les [limites du projet](tokenized_llm_finance/BOUNDARIES.md) et utiliser uniquement des valeurs de test. |
 
 Le [catalogue de maturité](project-maturity.toml) consigne les validations et les limites de chaque projet. Les [critères de maturité](docs/project-maturity.md) expliquent le classement. Pour OpenClaw, la [validation des profils](scripts/openclaw/VALIDATION.md) couvre la construction des images et leur schéma de configuration. Le déploiement réel et les intégrations externes demandent une vérification opérateur.

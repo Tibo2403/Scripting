@@ -3,6 +3,7 @@
 These files are safe placeholders for local labs and documentation.
 
 - `targets.lab.txt` - example target list for an isolated lab.
+- [Agence beauté](agence-marketing-beaute.txt) — brief et fiches métier, avec un [exemple exécutable sous CrewAI](crewai-beaute/README.md).
 - `stealth_post.conf.example` - example local-only FTPS configuration.
 - `users.import.csv` - sample CSV shape for `UserManagement.ps1` lab imports using encrypted password strings.
 

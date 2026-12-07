@@ -34,6 +34,11 @@ venv/
 # Independent local checkout (has its own Git history).
 /LinkedGpt/
 
+# Local exports and workspace backup archives
+/outputs/
+/2026-12-05_0014-optimise.zip
+/2026-12-05_0014-restauration-rapide.zip
+
 # JavaScript dependencies and generated build output
 node_modules/
 dist/

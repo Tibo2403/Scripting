@@ -16,6 +16,23 @@ This directory contains PowerShell scripts for Windows administration, Microsoft
 - `UserManagement.ps1` - manages local users.
 - `VMManagement.ps1` - manages Hyper-V virtual machines.
 
+## Préparer le poste pour YesWeHack Dojo
+
+Depuis la racine du dépôt, sous Windows PowerShell 5.1 ou PowerShell 7 sur
+Windows, lancez cet inventaire local sans droits administrateur :
+
+```powershell
+.\scripts\powershell\Get-DojoPrerequisites.ps1 | Format-List
+```
+
+Pour le [Dojo CTBB Story](https://dojo-yeswehack.com/challenge-of-the-month),
+Git sert à examiner la configuration et Node.js à exécuter du JavaScript en
+local. Le script affiche les versions disponibles dans le PATH. Pour chaque
+outil manquant, le champ `Install` donne la commande WinGet à lancer ou, en
+l'absence de WinGet, la page officielle de téléchargement. Le diagnostic
+n'installe rien et ne crée aucun fichier. Après une installation, ouvrez un
+nouveau terminal et relancez la commande pour vérifier la version.
+
 ## Validation
 
 ```powershell

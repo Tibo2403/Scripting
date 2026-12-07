@@ -1,6 +1,15 @@
 schema_version = 1
 
 [[projects]]
+path = "ethereum_rafale"
+name = "Rafale"
+status = "experimental"
+summary = "Prototype ERC-20 de paiements groupés."
+documentation = "ethereum_rafale/README.md"
+validation = ["npm --prefix ethereum_rafale ci", "npm --prefix ethereum_rafale test"]
+limitations = ["Les tests utilisent une chaîne Hardhat locale et des soldes simulés."]
+
+[[projects]]
 path = "scripts"
 name = "Scripting Toolkit"
 status = "usable"

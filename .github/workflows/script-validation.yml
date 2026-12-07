@@ -121,6 +121,10 @@ jobs:
         shell: pwsh
         run: ./scripts/tests/Test-Optimize-CodexWorkspace.ps1
 
+      - name: Test local Dojo prerequisite inventory
+        shell: pwsh
+        run: ./scripts/tests/Test-DojoPrerequisites.ps1
+
       - name: Run simulated service management tests
         shell: pwsh
         run: ./scripts/tests/Test-ManageServices.ps1

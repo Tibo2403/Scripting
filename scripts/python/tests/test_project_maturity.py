@@ -14,6 +14,7 @@ class ProjectMaturityCatalogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
             (root / "independent" / ".git").mkdir(parents=True)
+            (root / "outputs").mkdir()
             (root / "tool").mkdir()
             self.assertEqual(discover_project_roots(root), {"tool"})
 
