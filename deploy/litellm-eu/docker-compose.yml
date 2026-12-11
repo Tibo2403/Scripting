@@ -1,0 +1,87 @@
+name: litellm-eu
+x-private: &private
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  logging: {driver: none}
+  networks: [backend]
+
+services:
+  postgres:
+    <<: *private
+    image: ${POSTGRES_IMAGE:?PostgreSQL 16 requis}
+    environment:
+      POSTGRES_DB: gateway
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?}
+      GATEWAY_DB_PASSWORD: ${GATEWAY_DB_PASSWORD:?}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-db.sh:/docker-entrypoint-initdb.d/10-gateway.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d gateway"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  presidio-analyzer:
+    <<: *private
+    build:
+      context: ./presidio
+      args:
+        ANALYZER_IMAGE: ${ANALYZER_IMAGE:?}
+    environment:
+      ANALYZER_CONF_FILE: /policy/analyzer.yaml
+      NLP_CONF_FILE: /policy/nlp.yaml
+      RECOGNIZER_REGISTRY_CONF_FILE: /policy/recognizers.yaml
+  presidio-anonymizer:
+    <<: *private
+    image: ${ANONYMIZER_IMAGE:?}
+  ollama:
+    <<: *private
+    image: ${OLLAMA_IMAGE:?}
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_MODELS: /models
+    volumes:
+      - ${OLLAMA_MODELS_DIR:?répertoire de modèles préchargés}:/models:ro
+
+  litellm-proxy:
+    <<: *private
+    image: ${LITELLM_IMAGE:?image LiteLLM avec base de données}
+    command: ["--config", "/policy/config.yaml", "--port", "4000", "--num_workers", "1"]
+    environment:
+      DATABASE_URL: postgresql://gateway:${GATEWAY_DB_PASSWORD:?}@postgres:5432/gateway
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?}
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      LITELLM_TELEMETRY: "False"
+      PRESIDIO_ANALYZER_API_BASE: http://presidio-analyzer:3000
+      PRESIDIO_ANONYMIZER_API_BASE: http://presidio-anonymizer:3000
+    volumes:
+      - ./config.yaml:/policy/config.yaml:ro
+      - ./admin.py:/policy/admin.py:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+      presidio-analyzer: {condition: service_started}
+      presidio-anonymizer: {condition: service_started}
+      ollama: {condition: service_started}
+
+  ingress:
+    <<: *private
+    image: ${LITELLM_IMAGE:?}
+    entrypoint: [python, -m, uvicorn, ingress:app, --app-dir, /policy, --host, 0.0.0.0, --port, "8080", --no-access-log, --no-proxy-headers, --limit-concurrency, "48"]
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: [/tmp]
+    volumes:
+      - ./ingress.py:/policy/ingress.py:ro
+      - ./policy.py:/policy/policy.py:ro
+    networks: [front, backend]
+    ports: ["127.0.0.1:4080:8080"]
+    logging: {driver: local, options: {max-size: 10m, max-file: "5"}}
+    depends_on: [litellm-proxy]
+networks:
+  front: {}
+  backend: {internal: true}
+volumes:
+  pgdata: {}

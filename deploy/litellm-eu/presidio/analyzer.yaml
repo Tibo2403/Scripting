@@ -1,0 +1,2 @@
+supported_languages: [fr, en]
+default_score_threshold: 0.35

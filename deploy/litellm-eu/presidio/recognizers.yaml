@@ -1,0 +1,17 @@
+supported_languages: [fr, en]
+recognizers:
+  - name: SpacyRecognizer
+    type: predefined
+    supported_languages: [en, fr]
+  - name: EmailRecognizer
+    type: predefined
+    supported_languages: [en, fr]
+  - name: PhoneRecognizer
+    type: predefined
+    supported_languages: [en, fr]
+  - name: IbanRecognizer
+    type: predefined
+    supported_languages: [en, fr]
+  - name: CreditCardRecognizer
+    type: predefined
+    supported_languages: [en, fr]

@@ -2,7 +2,7 @@
 
 [![Validation des scripts](https://github.com/Tibo2403/Scripting/actions/workflows/script-validation.yml/badge.svg)](https://github.com/Tibo2403/Scripting/actions/workflows/script-validation.yml)
 
-Ce dépôt rassemble des outils PowerShell, Bash et Python pour administrer des postes et des services, auditer un espace de travail et déployer des services d’IA.
+Ce dépôt rassemble des outils PowerShell, Bash et Python pour administrer des postes et des services, auditer un espace de travail Codex et déployer des services d’IA. Il comprend aussi des outils pour consigner les décisions de routage des modèles et analyser les coûts observés.
 
 ## Premier essai
 
@@ -14,7 +14,7 @@ Depuis la racine du dépôt, choisissez une commande selon votre environnement.
 .\scripts\powershell\Get-SystemInfo.ps1
 ```
 
-**Sous Linux**, prévisualisez l’installation locale d’Ollama et d’Open WebUI.
+**Avec Bash**, prévisualisez l’installation locale d’Ollama et d’Open WebUI. Cette simulation affiche la commande Docker prévue sans lancer de conteneur ni télécharger de modèle.
 
 ```bash
 bash scripts/bash/install_ia_souveraine.sh --dry-run --skip-model
@@ -29,13 +29,17 @@ La [matrice de compatibilité](docs/compatibility-matrix.md) précise les systè
 | Administrer Windows ou Microsoft 365 | [Catalogue PowerShell](scripts/powershell/README.md) |
 | Auditer un espace de travail Codex | [Guide du Workspace Doctor](docs/codex-workspace-doctor.md) |
 | Administrer un hôte Linux | [Catalogue Linux](scripts/linux/README.md) |
+| Vérifier les outils installés sur un poste Windows pour YesWeHack Dojo | [Inventaire des prérequis](scripts/powershell/README.md#préparer-le-poste-pour-yeswehack-dojo) |
 | Cadrer un pentest, restituer les constats et vérifier les corrections | [Dossier de mission à copier](docs/pentest/README.md) |
 | Installer une pile d’IA locale | [Guide Ollama et Open WebUI](docs/self-hosted-llm.md) |
-| Explorer les scripts depuis un client MCP | [Outils Python](scripts/python/README.md) |
+| Consulter la documentation et vérifier la syntaxe des scripts en lecture seule depuis un client MCP | [Serveur MCP](scripts/python/README.md) |
 | Choisir un modèle selon le coût ou la disponibilité | [Modes de routage](docs/codex-routing-modes.md) · [Intégration Scaleway](litellm_scaleway_dispatching/README.md) |
+| Déployer une passerelle LiteLLM avec Ollama sur un serveur Linux dans l’UE | [Profil LiteLLM UE](deploy/litellm-eu/README.md) |
+| Consigner les choix de modèles et auditer les données enregistrées en lecture seule | [Registre des décisions LLM](docs/llm-decision-ledger.md) · [Audit SQLite](scripts/python/README.md#audit-du-registre-sqlite-des-décisions-llm) |
 | Déployer OpenClaw sur Akash | [Agent documentaire](deploy/akash-openclaw-doc-agent/README.md) · [Revue à deux agents](openclaw-akash-dual-agents/README.md) · [Passerelle Inkling](openclaw-inkling-akash/README.md) |
+| Piloter des tâches CrewAI depuis Google Chat | [Intégration OpenClaw et CrewAI](scripts/python/openclaw_crewai_admin/README.md) |
 | Configurer Grok dans GitHub Actions, lancer Inkling dans Codespaces ou reproduire les contrôles CI | [Procédures et commandes](docs/workflows.md) |
-| Préparer des entrées de démonstration | [Exemples](examples/README.md) |
+| Préparer une démonstration ou tester la planification d’une campagne marketing sans clé API | [Exemples](examples/README.md) · [Agence beauté avec CrewAI](examples/crewai-beaute/README.md#premier-lancement-sous-powershell) |
 
 ## Prototypes expérimentaux
 
