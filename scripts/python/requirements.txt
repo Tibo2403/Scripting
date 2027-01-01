@@ -14,8 +14,8 @@ idna==3.20
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 markdown-it-py==4.3.0
-mcp[cli]==2.3.0
-mcp-types==2.3.0
+mcp[cli]==2.4.1
+mcp-types==2.4.1
 mdurl==0.1.2
 opentelemetry-api==1.45.3
 pycparser==3.12
